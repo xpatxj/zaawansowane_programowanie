@@ -49,3 +49,27 @@ Po poprawnym uruchomieniu:
   ```bash
   pycodestyle .
   ```
+
+## REST API (FastAPI)
+
+Proste REST API w bibliotece **FastAPI** udostępniające dane z plików CSV (`movies.csv`, `links.csv`, `ratings.csv`, `tags.csv`).
+
+### Instalacja zależności (w `.venv`)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+### Uruchomienie serwera
+```powershell
+uvicorn api.main:app --reload
+```
+
+Po uruchomieniu serwera API jest dostępne pod adresem `http://127.0.0.1:8000`:
+- `GET /` – zwraca `{"hello": "world"}`
+- `GET /movies` – lista filmów (model `Movie`)
+- `GET /links` – lista linków (model `Link`)
+- `GET /ratings` – lista ocen (model `Rating`)
+- `GET /tags` – lista tagów (model `Tag`)
+- `GET /docs` – interaktywna dokumentacja Swagger UI
