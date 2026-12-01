@@ -87,3 +87,34 @@ python -m api_sqlite.load_data
 ```powershell
 uvicorn api_sqlite.main:app --reload
 ```
+
+## REST API + Kolejkowanie w RabbitMQ (`api_rabbit/`)
+
+Analiza zdjęć (wykrywanie osób przez OpenCV HOG) rozdzielona na **Producer (API)** -> **RabbitMQ** -> **Consumers (1..n)** -> zapis wyniku w `api_rabbit/analyzed_images/{id}-{number-of-people}.{ext}`.
+
+### Uruchomienie RabbitMQ
+```powershell
+docker compose up -d
+```
+Panel RabbitMQ: `http://localhost:8080` (`guest` / `guest`).
+
+### Uruchomienie API (Producer) i konsumentów (Consumer)
+1. **API (Producer + Check)**:
+   ```powershell
+   .\.venv\Scripts\uvicorn.exe api_rabbit.main:app --reload
+   ```
+2. **Konsumenci** (uruchom w 1 lub wielu osobnych terminalach):
+   ```powershell
+   .\.venv\Scripts\python.exe -m api_rabbit.consumer
+   ```
+
+### Endpointy
+- `GET /analyze_img?url={url}` (lub `POST`) – wrzuca `{id, url}` na kolejkę RabbitMQ i od razu zwraca `id` zadania
+- `GET /check?id={id}` – sprawdza w folderze `api_rabbit/analyzed_images/` czy istnieje plik `{id}-{number-of-people}.{ext}` i zwraca liczbę wykrytych osób
+- `GET /analyze_img_sync?url={url}` – wersja synchroniczna (bez kolejki) do porównania czasu odpowiedzi pod obciążeniem
+
+### Test obciążeniowy (10 / 20 / 30 zapytań równoległych)
+```powershell
+.\.venv\Scripts\python.exe -m api_rabbit.load_test sync 10
+.\.venv\Scripts\python.exe -m api_rabbit.load_test async 30
+```

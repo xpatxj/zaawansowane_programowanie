@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 .counter
+api_rabbit/analyzed_images/
