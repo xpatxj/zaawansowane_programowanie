@@ -73,3 +73,17 @@ Po uruchomieniu serwera API jest dostępne pod adresem `http://127.0.0.1:8000`:
 - `GET /ratings` – lista ocen (model `Rating`)
 - `GET /tags` – lista tagów (model `Tag`)
 - `GET /docs` – interaktywna dokumentacja Swagger UI
+
+## REST API z SQLite i SQLAlchemy (`api_sqlite/`)
+
+Wersja REST API w osobnym folderze `api_sqlite/`, korzystająca z bazy danych **SQLite** (`api_sqlite/movies.db`) oraz ORM **SQLAlchemy 2.0**.
+
+### Inicjalizacja bazy danych i import z CSV
+```powershell
+python -m api_sqlite.load_data
+```
+
+### Uruchomienie serwera
+```powershell
+uvicorn api_sqlite.main:app --reload
+```
