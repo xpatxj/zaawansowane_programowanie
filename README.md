@@ -118,3 +118,28 @@ Panel RabbitMQ: `http://localhost:8080` (`guest` / `guest`).
 .\.venv\Scripts\python.exe -m api_rabbit.load_test sync 10
 .\.venv\Scripts\python.exe -m api_rabbit.load_test async 30
 ```
+
+## REST API – pełny CRUD + testy integracyjne z fixturami (`api_crud/`)
+
+Rozszerzona wersja API z pełnym **CRUD** (Create / Read / Update / Delete) dla zasobów `movies`, `links`, `ratings` i `tags` (16 nowych endpointów + 4 endpointy listujące) oraz testami integracyjnymi opartymi na fixturach SQLite i `TestClient`.
+
+### Inicjalizacja bazy danych
+```powershell
+.\.venv\Scripts\python.exe -m api_crud.load_data
+```
+
+### Uruchomienie serwera
+```powershell
+.\.venv\Scripts\uvicorn.exe api_crud.main:app --reload
+```
+
+### Endpointy CRUD
+- **Movies**: `GET /movies`, `POST /movies` (201), `GET /movies/{movie_id}`, `PUT /movies/{movie_id}`, `DELETE /movies/{movie_id}`
+- **Links**: `GET /links`, `POST /links` (201), `GET /links/{movie_id}`, `PUT /links/{movie_id}`, `DELETE /links/{movie_id}`
+- **Ratings**: `GET /ratings`, `POST /ratings` (201), `GET /ratings/{rating_id}`, `PUT /ratings/{rating_id}`, `DELETE /ratings/{rating_id}`
+- **Tags**: `GET /tags`, `POST /tags` (201), `GET /tags/{tag_id}`, `PUT /tags/{tag_id}`, `DELETE /tags/{tag_id}`
+
+### Testy integracyjne
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_api_crud.py -v
+```
